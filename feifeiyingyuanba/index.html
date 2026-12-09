@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>菲菲影院_私人影院点播体验_家庭影院影音方案</title>
+<meta name="description" content="菲菲影院专注私人影院点播体验与家庭影音空间打造，提供高清片源、音画调校、主题包厢与观影聚会方案，让每一次观影都成为值得回味的时光。">
+<meta name="keywords" content="菲菲影院,私人影院,家庭影院,点播影院,观影空间">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f3a6e;
+  --brand-2:#2f6fd0;
+  --accent:#e8763a;
+  --ink:#16202f;
+  --ink-2:#41506a;
+  --line:#dbe3ef;
+  --bg:#f4f7fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 30px rgba(23,42,79,.08);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em;font-weight:700}
+p{margin:0 0 1em}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+.section{padding:70px 0}
+.section-head{max-width:760px;margin-bottom:36px}
+.section-head h2{font-size:clamp(1.4rem,2.6vw,2rem);color:var(--brand)}
+.section-head p{color:var(--ink-2);margin:0}
+.eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.18em;color:var(--accent);font-weight:700;margin-bottom:8px}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(244,247,252,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;gap:20px;height:68px}
+.logo{font-size:1.32rem;font-weight:800;color:var(--brand);letter-spacing:.02em;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
+.nav-links{display:flex;gap:4px;margin-left:auto;align-items:center}
+.nav-links a{
+  padding:8px 14px;border-radius:999px;color:var(--ink-2);
+  font-size:.94rem;transition:.2s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:#e6eefb;color:var(--brand-2);outline:none}
+.nav-links a:focus-visible{box-shadow:0 0 0 3px rgba(47,111,208,.3)}
+.menu-btn{
+  display:none;margin-left:auto;background:#fff;border:1px solid var(--line);
+  border-radius:10px;padding:8px 12px;font-size:.9rem;color:var(--brand);cursor:pointer;
+}
+.menu-btn:focus-visible{outline:3px solid rgba(47,111,208,.35)}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(120deg,#14284d 0%,#1f3a6e 45%,#2f5aa0 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(600px 300px at 85% 15%,rgba(232,118,58,.28),transparent 70%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:76px 0 84px}
+.hero h1{font-size:clamp(1.75rem,4vw,2.85rem);letter-spacing:.01em}
+.hero h1 span{color:#ffc59c}
+.hero-sub{color:#cfe0f8;font-size:1.02rem;max-width:34em}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px}
+.hero-tags span{
+  font-size:.82rem;padding:6px 14px;border-radius:999px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;
+  padding:12px 26px;border-radius:999px;font-size:.96rem;font-weight:600;transition:.22s;
+  font-family:inherit;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(232,118,58,.35)}
+.btn-primary:hover{background:#d96428;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.btn:focus-visible{outline:3px solid #ffd9c2;outline-offset:2px}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:22px;box-shadow:0 24px 60px rgba(4,12,28,.55);aspect-ratio:4/3;object-fit:cover}
+.hero-badge{
+  position:absolute;left:-14px;bottom:18px;background:#fff;color:var(--brand);
+  padding:12px 18px;border-radius:14px;box-shadow:var(--shadow);font-size:.85rem;font-weight:600;line-height:1.5;
+}
+.hero-badge b{display:block;font-size:1.4rem;color:var(--accent)}
+
+/* stats strip */
+.stats{background:#fff;border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:26px 20px}
+.stat{text-align:center;padding:8px}
+.stat b{display:block;font-size:clamp(1.2rem,2.4vw,1.7rem);color:var(--brand-2)}
+.stat span{font-size:.84rem;color:var(--ink-2)}
+
+/* cards grid */
+.grid{display:grid;gap:24px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s;
+  display:flex;flex-direction:column;
+}
+.card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#c3d4ec}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:20px 22px 24px;flex:1;display:flex;flex-direction:column}
+.card-body h3{font-size:1.08rem;color:var(--brand);margin-bottom:8px}
+.card-body p{font-size:.92rem;color:var(--ink-2);margin-bottom:14px}
+.card-tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:.75rem;padding:4px 10px;border-radius:999px;background:#eef3fb;color:var(--brand-2)}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:8px 18px;border-radius:999px;font-size:.88rem;cursor:pointer;transition:.2s;font-family:inherit;
+}
+.chip:hover{border-color:#b4c8e6;color:var(--brand-2)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip:focus-visible{outline:3px solid rgba(47,111,208,.3);outline-offset:2px}
+.search-box{position:relative;flex:1;min-width:220px;max-width:340px}
+.search-box input{
+  width:100%;padding:10px 16px 10px 40px;border-radius:999px;border:1px solid var(--line);
+  background:#fff;font-size:.92rem;font-family:inherit;color:var(--ink);
+}
+.search-box input:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(47,111,208,.15)}
+.search-box::before{content:"⌕";position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#8ba0bf;font-size:1.1rem}
+.no-result{display:none;padding:34px;text-align:center;color:var(--ink-2);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+.no-result.show{display:block}
+
+/* feature split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+.split img{border-radius:20px;box-shadow:var(--shadow);aspect-ratio:5/4;object-fit:cover}
+.feature-list{list-style:none;padding:0;margin:18px 0 0}
+.feature-list li{position:relative;padding-left:32px;margin-bottom:14px;color:var(--ink-2)}
+.feature-list li::before{
+  content:"✓";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;
+  background:#e3edfc;color:var(--brand-2);font-size:.78rem;display:flex;align-items:center;justify-content:center;font-weight:700;
+}
+.feature-list strong{color:var(--ink)}
+
+/* review */
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.review{background:#fff;border-radius:var(--radius);border:1px solid var(--line);padding:24px;transition:.25s}
+.review:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
+.review .who{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--brand-2),var(--accent));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;flex:none}
+.who b{font-size:.96rem;display:block}
+.who span{font-size:.78rem;color:#7c8ca6}
+.review p{font-size:.92rem;color:var(--ink-2);margin:0}
+.stars{color:var(--accent);font-size:.85rem;letter-spacing:2px}
+
+/* interactions */
+.action-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.act{
+  display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);cursor:pointer;font-size:.88rem;
+  transition:.2s;font-family:inherit;
+}
+.act:hover{border-color:#b4c8e6;color:var(--brand-2);background:#f3f8ff}
+.act.on{background:#fff2ea;border-color:#f2b998;color:#c4551f}
+.act:focus-visible{outline:3px solid rgba(47,111,208,.3);outline-offset:2px}
+
+/* faq */
+.faq-item{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:14px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;padding:18px 22px;background:none;border:none;cursor:pointer;
+  font-size:1rem;font-weight:600;color:var(--brand);display:flex;justify-content:space-between;gap:16px;align-items:center;
+  font-family:inherit;
+}
+.faq-q:focus-visible{outline:3px solid rgba(47,111,208,.3);outline-offset:-3px}
+.faq-q .plus{font-size:1.3rem;color:var(--accent);transition:.25s;flex:none}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 22px}
+.faq-a p{padding:0 0 18px;margin:0;font-size:.94rem;color:var(--ink-2)}
+.faq-item.open .faq-a{max-height:400px}
+
+/* cta band */
+.band{
+  background:linear-gradient(115deg,#1f3a6e,#2f6fd0);color:#fff;border-radius:24px;
+  padding:52px 40px;display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center;
+}
+.band h2{color:#fff;font-size:clamp(1.3rem,2.4vw,1.9rem)}
+.band p{color:#d5e4fa;margin:0}
+.band .btn-primary{align-self:center;justify-self:end}
+
+/* footer */
+footer.site{background:#101d33;color:#a9bcd6;margin-top:20px;padding:56px 0 26px;font-size:.9rem}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:34px;margin-bottom:36px}
+footer.site h4{color:#fff;font-size:.98rem;margin-bottom:16px}
+footer.site a{color:#a9bcd6;display:block;padding:5px 0;transition:.2s}
+footer.site a:hover{color:#ffc59c}
+footer.site .logo{color:#fff;margin-bottom:12px}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;color:#7d92b0;font-size:.82rem}
+
+/* toast & top */
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
+  background:#16202f;color:#fff;padding:12px 24px;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:.3s;z-index:200;box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:22px;bottom:26px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;
+  box-shadow:0 8px 22px rgba(23,42,79,.3);opacity:0;pointer-events:none;transition:.3s;z-index:120;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--brand-2)}
+#toTop:focus-visible{outline:3px solid rgba(47,111,208,.4)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:34px;padding:56px 0 64px}
+  .hero-visual{max-width:560px}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .review-grid{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr;gap:28px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .band{grid-template-columns:1fr;text-align:left}
+  .band .btn-primary{justify-self:start}
+}
+@media (max-width:768px){
+  .section{padding:52px 0}
+  .menu-btn{display:block}
+  .nav-links{
+    position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;
+    background:#fff;border-bottom:1px solid var(--line);padding:10px 18px 18px;
+    display:none;box-shadow:0 16px 30px rgba(23,42,79,.1);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{width:100%;padding:12px 14px;border-radius:10px}
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .g3,.g2,.review-grid{grid-template-columns:1fr}
+  .hero-badge{left:0}
+  .foot-grid{grid-template-columns:1fr}
+  .search-box{max-width:none;flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="#top" class="logo"><span class="dot"></span>菲菲影院</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">菜单 ☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#concept">观影理念</a>
+      <a href="#spaces">影音空间</a>
+      <a href="#flow">流程服务</a>
+      <a href="#voices">影友口碑</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">预约咨询</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">PRIVATE CINEMA EXPERIENCE</span>
+        <h1 id="heroTitle">菲菲影院，把<span>点播的乐趣</span>装进属于你的影音空间</h1>
+        <p class="hero-sub">从片源甄选到音画调校，从灯光氛围到座椅距离，菲菲影院把私人影院点播体验拆解成一个个可以被感知的细节，让家庭影院不再只是设备的堆叠，而是一段安静、专注、值得反复回味的观影时光。</p>
+        <div class="hero-tags">
+          <span>私人点播</span><span>音画调校</span><span>主题包厢</span><span>家庭影音</span><span>观影聚会</span>
+        </div>
+        <div class="cta-row">
+          <a href="#spaces" class="btn btn-primary">浏览影音空间</a>
+          <a href="#contact" class="btn btn-ghost">预约体验</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=80" alt="菲菲影院私人影厅内宽大的观影座椅与柔和灯光氛围" width="900" height="675" loading="eager">
+        <div class="hero-badge">本周精选片单<b>28 部</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="菲菲影院服务概览">
+    <div class="wrap">
+      <div class="stat"><b>12 间</b><span>不同规格影音空间</span></div>
+      <div class="stat"><b>2000+</b><span>可点播精选片源</span></div>
+      <div class="stat"><b>7.1.4</b><span>沉浸式环绕声配置</span></div>
+      <div class="stat"><b>98%</b><span>影友愿意再次到访</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="concept">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">观影理念</span>
+        <h2>菲菲影院如何理解“好看的电影”与“好坐的影厅”</h2>
+        <p>一部电影真正的魅力，往往出现在光线暗下来、声音包裹过来的一瞬间。菲菲影院围绕这份专注感做文章，在点播、音画、空间与情绪之间寻找平衡。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card reveal">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=80" alt="菲菲影院影厅内放映光束打在幕布上的画面" loading="lazy" width="700" height="437">
+          <div class="card-body">
+            <h3>片源甄选：先照顾好“看什么”</h3>
+            <p>菲菲影院每周整理一次可点播片单，覆盖经典重映、口碑新片、动画长片与纪录片单元，配合清晰的画质标注，让你在开启设备前就已经确定今晚的期待。</p>
+            <div class="card-tags"><span class="tag">点播片单</span><span class="tag">画质标注</span></div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=700&q=80" alt="菲菲影院环绕音箱与声学墙面的音画调校细节" loading="lazy" width="700" height="437">
+          <div class="card-body">
+            <h3>音画调校：让对白、低频各归其位</h3>
+            <p>菲菲影院为每个影音空间建立独立的调校档案，对白清晰度、低频下潜与环绕包围感都经过反复试听，避免“声音很大但听不清台词”的常见困扰。</p>
+            <div class="card-tags"><span class="tag">声学处理</span><span class="tag">环绕声</span></div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <img src="https://images.unsplash.com/photo-1595769816263-9b910be24d5f?auto=format&fit=crop&w=700&q=80" alt="菲菲影院私人包厢里沙发与暖色氛围灯的组合" loading="lazy" width="700" height="437">
+          <div class="card-body">
+            <h3>空间氛围：暗得下来，也坐得舒服</h3>
+            <p>可调色温的氛围灯、避免反光的墙面材质、合适的座椅倾角与腿部空间，共同构成菲菲影院对“愿意坐满两小时”的理解，让家庭影院真正成为家中常用的角落。</p>
+            <div class="card-tags"><span class="tag">氛围灯光</span><span class="tag">人体工学</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="split" style="margin-top:56px">
+        <img class="reveal" src="https://images.unsplash.com/photo-1574267432553-4b4628081c31?auto=format&fit=crop&w=900&q=80" alt="菲菲影院影厅观影环境中的投影幕布与座椅排布" loading="lazy" width="900" height="720">
+        <div class="reveal">
+          <h3 style="color:var(--brand);font-size:1.3rem">从“想看电影”到“坐进影厅”，中间只差一次预约</h3>
+          <p>菲菲影院相信，私人影院的价值不在设备清单，而在整个过程的顺滑。你只需要告诉顾问想看什么类型的电影、几个人、大概什么时段，剩下的片源准备、灯光预设、音画模式都会提前就绪。</p>
+          <ul class="feature-list">
+            <li><strong>按类型选片：</strong>悬疑、科幻、家庭动画、文艺片各自配有推荐片单，减少选择成本。</li>
+            <li><strong>按时长排期：</strong>两小时以内的完整观影，或两片连映的周末长场，都可单独安排。</li>
+            <li><strong>按人数配厅：</strong>双人独享、四人小聚到十余人包场，座椅与茶几布局随之调整。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="spaces" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">影音空间</span>
+        <h2>菲菲影院的空间清单，按人数与场景来选</h2>
+        <p>不同影音空间在屏幕尺寸、座椅数量与声学配置上各有侧重。你可以先用标签筛选，再决定哪一间更贴近这次观影的心情。</p>
+      </div>
+
+      <div class="filter-bar reveal">
+        <div class="search-box"><input type="search" id="spaceSearch" placeholder="搜索空间名称或关键词" aria-label="搜索影音空间"></div>
+        <button class="chip active" data-filter="all">全部空间</button>
+        <button class="chip" data-filter="双人">双人独享</button>
+        <button class="chip" data-filter="家庭">家庭聚会</button>
+        <button class="chip" data-filter="沉浸">沉浸影音</button>
+        <button class="chip" data-filter="主题">主题包厢</button>
+      </div>
+
+      <div class="grid g3" id="spaceGrid">
+        <article class="card reveal" data-tags="双人 沉浸">
+          <img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?auto=format&fit=crop&w=700&q=80" alt="菲菲影院双人独享影音空间的并排座椅与幕布" loading="lazy" width="700" height="437">
+          <div class="card-body">
+            <h3>云幕双人厅</h3>
+            <p>约 120 英寸画面搭配双人宽体座椅，适合两人安安静静看完一部片。适合约会观影与纪念日小聚。</p>
+            <div class="card-tags"><span class="tag">2 人</span><span class="tag">120 英寸</span><span class="tag">双人独享</span></div>
+          </div>
+        </article>
+        <article class="card reveal" data-tags="家庭 主题">
+          <img src="https://images.unsplash.com/photo-1585647347483-22b66260dfff?auto=format&fit=crop&w=700&q=80" alt="菲菲影院家庭聚会空间内宽松的沙发与儿童友好布置" loading="lazy" width="700" height="437">
+          <div class="card-body">
+            <h3>暖光家庭厅</h3>
+            <p>宽排沙发与低矮茶几，家人围坐不显拥挤。动画长片与亲子纪录片的常用场地，开关灯动线也照顾到孩子。</p>
+            <div class="card-tags"><span class="tag">4–6 人</span><span class="tag">亲子友好</span><span class="tag">家庭聚会</span></div>
+          </div>
+        </article>
+        <article class="card reveal" data-tags="沉浸 主题">
+          <img src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?auto=format&fit=crop&w=700&q=80" alt="菲菲影院沉浸影音厅的环绕声设备与暗色墙面" loading="lazy" width="700" height="437">
+          <div class="card-body">
+            <h3>深空沉浸厅</h3>
+            <p>7.1.4 环绕声配置配合吸音墙面，低频有量感但不浑浊，适合科幻、动作与音乐现场类片源。</p>
+            <div class="card-tags"><span class="tag">6–8 人</span><span class="tag">7.1.4</span><span class="tag">沉浸影音</span></div>
+          </div>
+        </article>
+        <article class="card reveal" data-tags="主题 双人">
+          <img src="https://images.unsplash.com/photo-1615986201152-7686a4867f30?auto=format&fit=crop&w=700&q=80" alt="菲菲影院复古主题包厢的深色软装与霓虹氛围灯" loading="lazy" width="700" height="437">
+          <div class="card-body">
+            <h3>胶片主题包厢</h3>
+            <p>复古海报墙与暖黄壁灯营造旧时放映厅的质感，双人或四人皆可，适合喜欢经典重映的影友。</p>
+            <div class="card-tags"><span class="tag">2–4 人</span><span class="tag">复古氛围</span><span class="tag">主题包厢</span></div>
+          </div>
+        </article>
+        <article class="card reveal" data-tags="家庭 沉浸">
+          <img src="https://images.unsplash.com/photo-1542204165-65bf26472b9b?auto=format&fit=crop&w=700&q=80" alt="菲菲影院多人包场空间的阶梯座椅与大型幕布" loading="lazy" width="700" height="437">
+          <div class="card-body">
+            <h3>星屿包场厅</h3>
+            <p>阶梯式排布与独立扶手，十余人同时观影也能看清画面。适合生日聚会、影迷小组与小型分享会。</p>
+            <div class="card-tags"><span class="tag">10–14 人</span><span class="tag">包场</span><span class="tag">聚会</span></div>
+          </div>
+        </article>
+        <article class="card reveal" data-tags="家庭 双人">
+          <img src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=700&q=80" alt="菲菲影院小型会客厅样式的影音空间与舒适单椅" loading="lazy" width="700" height="437">
+          <div class="card-body">
+            <h3>午后会客厅</h3>
+            <p>采光与遮光可自由切换的小型空间，白天短场观影、晚上朋友小聚都合适，设备使用讲解简单直接。</p>
+            <div class="card-tags"><span class="tag">2–4 人</span><span class="tag">日间可用</span><span class="tag">家庭聚会</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="no-result" id="noResult">没有找到匹配的空间，试试更换关键词或选择“全部空间”。</div>
+    </div>
+  </section>
+
+  <section class="section" id="flow">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">流程服务</span>
+        <h2>在菲菲影院，一次完整观影是怎么发生的</h2>
+        <p>把复杂的设备与片源问题留给服务流程，把注意力留给电影本身。菲菲影院用四步把准备与体验连接起来。</p>
+      </div>
+      <div class="grid g2">
+        <article class="card reveal">
+          <div class="card-body">
+            <h3>01 · 需求沟通</h3>
+            <p>告诉顾问观影人数、偏好类型与到场时段。喜欢悬疑的观众会收到节奏紧凑的片单，带孩子来的家庭则会得到动画与自然纪录片的组合建议。这一步也确认对音量、字幕与灯光的特殊要求。</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-body">
+            <h3>02 · 影厅准备</h3>
+            <p>确认空间后，菲菲影院提前完成片源授权核对、画面比例调整与音频预设，影厅温度与座椅复位一并检查。到场即可开场，不必在设备菜单里反复寻找入口。</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-body">
+            <h3>03 · 开场引导</h3>
+            <p>服务人员会简短说明灯光开关、音量微调与中场暂停的方式，随后退出影厅。观影过程中的一切操作都可以自行完成，不被频繁打扰，也不会因为不会操作而尴尬。</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-body">
+            <h3>04 · 观影之后</h3>
+            <p>散场后可以留下对本场片源与音画效果的评价，菲菲影院会把这些反馈纳入下一次的调校参考。经常到访的影友还能查看自己的观影记录与偏好的片单分类。</p>
+          </div>
+        </article>
+      </div>
+      <div class="action-row reveal" style="justify-content:center;margin-top:34px">
+        <button class="act" id="likeBtn" data-count="326" aria-pressed="false">♡ <span>喜欢这篇介绍</span>（<span id="likeNum">326</span>）</button>
+        <button class="act" id="favBtn" aria-pressed="false">☆ 收藏本页</button>
+        <button class="act" id="copyBtn">⧉ 复制页面链接</button>
+        <button class="act" id="shareBtn">↗ 分享给影友</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="voices" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">影友口碑</span>
+        <h2>来过菲菲影院的人，都在意些什么</h2>
+        <p>评价来自真实到访影友的片段记录，涵盖片单、音画、空间与服务四个维度，供你判断是否值得一次尝试。</p>
+      </div>
+      <div class="review-grid">
+        <article class="review reveal">
+          <div class="who"><div class="avatar">林</div><div><b>林女士</b><span>家庭观影 · 暖光家庭厅</span></div></div>
+          <div class="stars" aria-label="五星评价">★★★★★</div>
+          <p>带孩子来看动画长片，最担心坐不住。菲菲影院的空间不压人，灯一暗孩子就安静了，画面对比度柔和，看完也没有眼睛累。片单里动画分类很细，挑起来省心。</p>
+        </article>
+        <article class="review reveal">
+          <div class="who"><div class="avatar">周</div><div><b>周先生</b><span>科幻影迷 · 深空沉浸厅</span></div></div>
+          <div class="stars" aria-label="五星评价">★★★★★</div>
+          <p>我比较在意低频和环绕的层次，这里没有那种一味轰的低音，太空片里的环境声定位是清楚的。调校档案这个做法挺少见，第二次来明显听得出是按反馈改过的。</p>
+        </article>
+        <article class="review reveal">
+          <div class="who"><div class="avatar">苏</div><div><b>苏同学</b><span>朋友小聚 · 星屿包场厅</span></div></div>
+          <div class="stars" aria-label="四星半评价">★★★★☆</div>
+          <p>生日想看两部连映，提前沟通后排期很顺，中途暂停换片也不慌乱。人多的空间也有独立扶手，这点比想象中重要。唯一希望饮品区再多几个选择。</p>
+        </article>
+        <article class="review reveal">
+          <div class="who"><div class="avatar">陈</div><div><b>陈先生</b><span>文艺片爱好者 · 胶片主题包厢</span></div></div>
+          <div class="stars" aria-label="五星评价">★★★★★</div>
+          <p>经典重映在老片修复的画质下看，颗粒感保留得很好，主题包厢的氛围也加分。菲菲影院在片源说明上写得清楚，哪个版本、什么画质，不用自己猜。</p>
+        </article>
+        <article class="review reveal">
+          <div class="who"><div class="avatar">吴</div><div><b>吴女士</b><span>纪念日 · 云幕双人厅</span></div></div>
+          <div class="stars" aria-label="五星评价">★★★★★</div>
+          <p>两个人安安静静看一部片，座位宽敞，屏幕大小刚好填满视野又不压迫。开场讲解很简短，之后就完全是我们自己的时间，这种分寸感挺难得。</p>
+        </article>
+        <article class="review reveal">
+          <div class="who"><div class="avatar">赵</div><div><b>赵先生</b><span>周末常客 · 午后会客厅</span></div></div>
+          <div class="stars" aria-label="四星半评价">★★★★☆</div>
+          <p>周末下午看一场短片，遮光切换方便，不会把行程卡得太死。观摩记录能看到自己上次挑了什么类型，这个细节好用，慢慢就摸清了自己的口味。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">常见问题</span>
+        <h2>关于菲菲影院，你可能想先问清楚的事</h2>
+        <p>以下问答整理自影友咨询中出现频率较高的问题，如仍有疑问，可通过预约咨询页面留言。</p>
+      </div>
+      <div style="max-width:840px;margin:0 auto">
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">菲菲影院的片源从哪里来，画质如何保证？<span class="plus">+</span></button>
+          <div class="faq-a"><p>菲菲影院采用授权片源与合规点播方式，片单按周更新并标注画质与版本信息。影厅内会针对每部影片的画面比例进行预设，避免出现拉伸或黑边过多的情况，画面亮度与对比度也会按影厅条件调校。</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">第一次来需要提前多久预约？<span class="plus">+</span></button>
+          <div class="faq-a"><p>建议提前一天沟通，周末与节假日热门时段可提前两到三天。双人与小家庭空间相对灵活，包场厅需要更早确认人数与时段。临时到访也可以咨询，会视当日空余情况安排。</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">可以自带影片或播放自己拍摄的内容吗？<span class="plus">+</span></button>
+          <div class="faq-a"><p>可提前与顾问沟通片源格式与时长，符合播放条件的内容可以安排测试播放。家庭聚会中播放旅行记录、纪念短片是常见需求，建议提前一天提交文件以便完成兼容性检查。</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">音量和灯光能自己调节吗？<span class="plus">+</span></button>
+          <div class="faq-a"><p>可以。开场引导会说明控制面板的基本操作，音量、氛围灯与暂停均由使用者自行掌握。若对白听感或低频不适，也可按面板提示选择预设模式，服务人员不进入影厅打扰。</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">小朋友观影有什么需要注意的？<span class="plus">+</span></button>
+          <div class="faq-a"><p>家庭厅对灯光与动线做了儿童友好处理，座椅高度与茶几边角都有考虑。建议选择日间时段与时长适中的影片，家长可陪同使用控制面板，避免误操作影响观影节奏。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="band reveal">
+        <div>
+          <span class="eyebrow" style="color:#ffc59c">预约咨询</span>
+          <h2>下一部想看的电影，在菲菲影院等你开场</h2>
+          <p>留下观影人数与偏好类型，我们会为你推荐合适的影音空间与片单组合。工作日 10:00 至 22:00 均有顾问在线回复。</p>
+        </div>
+        <a href="#spaces" class="btn btn-primary">先看空间清单</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo"><span class="dot"></span>菲菲影院</div>
+        <p style="color:#a9bcd6;margin:0 0 10px">菲菲影院专注私人影院点播体验与家庭影音空间营造，以片源甄选、音画调校和氛围设计，陪伴每一次专注的观影时光。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <a href="#concept">观影理念</a>
+        <a href="#spaces">影音空间</a>
+        <a href="#flow">流程服务</a>
+        <a href="#voices">影友口碑</a>
+      </div>
+      <div>
+        <h4>热门内容</h4>
+        <a href="#spaces">双人独享影厅</a>
+        <a href="#spaces">家庭聚会空间</a>
+        <a href="#spaces">沉浸影音配置</a>
+        <a href="#faq">预约与片源问答</a>
+      </div>
+      <div>
+        <h4>服务时段</h4>
+        <p style="margin:0 0 8px">周一至周日 10:00–22:00</p>
+        <p style="margin:0 0 8px">周末与节假日建议提前预约</p>
+        <p style="margin:0">影迷留言：hi@feifei-cinema.example</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 菲菲影院 · 私人影院点播与家庭影音空间</span>
+      <span>观影有度，专注当下</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Brand",
+  "name": "菲菲影院",
+  "description": "菲菲影院专注私人影院点播体验与家庭影音空间营造，提供片源甄选、音画调校、主题包厢与观影聚会方案。",
+  "url": "https://www.feifei-cinema.example/",
+  "slogan": "把点播的乐趣装进属于你的影音空间",
+  "knowsAbout": ["私人影院", "家庭影院", "点播影院", "影音空间", "观影聚会"],
+  "areaServed": "CN"
+}
+</script>
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var menuBtn = document.getElementById('menuBtn');
+  var navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 空间筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#spaceGrid .card'));
+  var searchInput = document.getElementById('spaceSearch');
+  var noResult = document.getElementById('noResult');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tags = (card.getAttribute('data-tags') || '') + ' ' + card.textContent.toLowerCase();
+      var matchTag = (activeFilter === 'all') || tags.indexOf(activeFilter) > -1;
+      var matchText = !q || tags.indexOf(q) > -1;
+      var ok = matchTag && matchText;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    noResult.classList.toggle('show', shown === 0);
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeNum = document.getElementById('likeNum');
+  var liked = false;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    var n = parseInt(likeNum.textContent, 10);
+    likeNum.textContent = String(liked ? n + 1 : n - 1);
+    likeBtn.classList.toggle('on', liked);
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    toast(liked ? '感谢喜欢，已加入本页点赞' : '已取消点赞');
+  });
+
+  /* 收藏 */
+  var favBtn = document.getElementById('favBtn');
+  var faved = false;
+  favBtn.addEventListener('click', function(){
+    faved = !faved;
+    favBtn.classList.toggle('on', faved);
+    favBtn.setAttribute('aria-pressed', faved ? 'true' : 'false');
+    favBtn.innerHTML = faved ? '★ 已收藏' : '☆ 收藏本页';
+    toast(faved ? '已收藏，可从浏览器书签再次访问' : '已取消收藏');
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){ toast('页面链接已复制'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){ toast('复制失败，请手动选择地址栏链接'); });
+    }else{
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); done(); }catch(err){ toast('复制失败，请手动选择地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 分享提示 */
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.share){
+      navigator.share({ title: document.title, url: url }).catch(function(){});
+    }else{
+      toast('可复制上方链接，分享给想一起看电影的人');
+    }
+  });
+
+  /* FAQ 折叠 */
+  Array.prototype.forEach.call(document.querySelectorAll('.faq-q'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentElement;
+      var isOpen = item.classList.contains('open');
+      item.classList.toggle('open', !isOpen);
+      btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 520);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* 滚动显现 */
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add('visible');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    Array.prototype.forEach.call(document.querySelectorAll('.reveal'), function(el){ io.observe(el); });
+  }else{
+    Array.prototype.forEach.call(document.querySelectorAll('.reveal'), function(el){ el.classList.add('visible'); });
+  }
+})();
+</script>
+</body>
+</html>
